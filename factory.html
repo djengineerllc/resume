@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Software Factory | Phill Moore</title>
+<meta name="description" content="How Phill Moore's engineering team uses AI agents to plan, build, test, and ship enterprise lending software.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <nav aria-label="Site">
+    <a href="index.html">Resume</a>
+    <a href="factory.html" aria-current="page">AI Software Factory</a>
+  </nav>
+  <button class="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
+    <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    <svg class="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    <span class="label">Light</span>
+  </button>
+</div>
+
+<div class="page">
+  <header>
+    <h2>Recent work</h2>
+    <h1>AI Software Factory</h1>
+    <p class="lede">At Constellation Financial Software I lead engineering for Vision, a lending and credit platform used by 50+ clients. Over the past year I set up a way of working where AI agents do much of the planning, coding, and testing, and people stay in charge of what ships. This page explains how it works and what I learned building it.</p>
+  </header>
+
+  <div class="article">
+    <section>
+      <div class="highlights">
+        <div class="stat"><b>Spec to PR</b><span>agents take a work item through spec, code, tests, and pull request</span></div>
+        <div class="stat"><b>Days</b><span>an agent ran unattended on the .NET migration, building its own harness</span></div>
+        <div class="stat"><b>Gated</b><span>every production change passes pipeline checks and human sign-off</span></div>
+      </div>
+    </section>
+
+    <section class="prose">
+      <h2>The idea</h2>
+      <p>A software factory treats delivery as a line with clear stations. Each station has an input, an output, automated checks, and a person who owns it. AI agents do the heavy work at each station. People set direction, review what the agents produce, and decide what is done.</p>
+      <p>Done has one meaning: ready to deploy to production. A ticket is not done because an agent says it is.</p>
+    </section>
+
+    <section>
+      <h2>How a ticket moves through the line</h2>
+      <ol class="flow">
+        <li><div><h3>Work item comes in<span class="who">Business analyst</span></h3><p>A bug or feature lands in the tracker. The analyst writes the need with AI help and flags anything unclear.</p></div></li>
+        <li><div><h3>Spec agent builds the plan<span class="who">AI agent</span></h3><p>The agent reads the ticket, then pulls context through MCP servers: related code and git history, the database schema, docs, and linked tickets. It writes a spec with the problem, open questions, more than one solution, a security and compliance review, and a ready-to-run prompt for implementation.</p></div></li>
+        <li><div><h3>Implementation agent writes the code<span class="who">AI agent + developer</span></h3><p>A coding agent picks up the spec, creates a feature branch, writes the change and its tests, and opens a pull request. A developer works alongside it and owns the result.</p></div></li>
+        <li><div><h3>Automated checks run<span class="who">CI pipeline</span></h3><p>GitHub Actions runs the build, unit tests, dependency scanning, and static and dynamic analysis. Findings become tracked tasks or automated fix PRs rather than surprises at release.</p></div></li>
+        <li><div><h3>Human review<span class="who">Developer</span></h3><p>A developer reviews the pull request against a shared checklist covering correctness, security, accessibility, and tests. Status and PR links flow back to the original work item.</p></div></li>
+        <li><div><h3>QA and release<span class="who">QA + DevOps</span></h3><p>QA builds test cases with AI and tests in a staging environment. Code merges to the main branch only when it is done, then deploys through gated pipeline approvals.</p></div></li>
+        <li><div><h3>Verify in production<span class="who">Whole team</span></h3><p>After each release the team tests in production together. Issues are fixed on the call, or the release is rolled back. Release notes go to management and customers.</p></div></li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Who does what</h2>
+      <table class="roles">
+        <thead><tr><th>Role</th><th>Works with AI to</th></tr></thead>
+        <tbody>
+          <tr><td>Business analysts</td><td>Write and sharpen specs, and surface open questions early</td></tr>
+          <tr><td>Developers</td><td>Implement, test, and review code with coding agents</td></tr>
+          <tr><td>QA</td><td>Generate test cases and run testing</td></tr>
+          <tr><td>DevOps</td><td>Build pipelines, automate checks, and hand off to production</td></tr>
+          <tr><td>Agent maintainer</td><td>Improve the shared rules, skills, and prompts the agents use</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Case study: modernizing a legacy platform</h2>
+      <div class="cards">
+        <div class="card"><span class="kicker">The problem</span><p>Vision had grown for years on .NET Framework with custom handler and postback screens. Moving it to .NET Core MVC by hand would have taken a long time and tied up the team.</p></div>
+        <div class="card"><span class="kicker">The approach</span><p>I ran the migration in phases with an AI agent doing the bulk of the rewrite. Given a clear goal, the agent built its own harness and work loop and ran unattended for days at a time.</p></div>
+        <div class="card"><span class="kicker">The result</span><p>The system has been largely rewritten into MVC and Razor with modular components. One sprint finished well ahead of both the original estimate and the AI-adjusted one.</p></div>
+        <div class="card"><span class="kicker">What's next</span><p>Proving the new system behaves like the old one: parity checks between legacy and rebuilt screens, and stronger tests of expected behavior before the final deployment phase.</p></div>
+      </div>
+    </section>
+
+    <section class="prose">
+      <h2>What I learned</h2>
+      <ul class="bullets">
+        <li><b>Context beats prompts.</b> The biggest gains came from giving agents real context through MCP servers: the code, the schema, and the ticket history. Clever wording mattered much less.</li>
+        <li><b>Too much process slows agents down.</b> I trialed a heavyweight spec framework for a day. Every review pass found more to add, and we ended with more work and nothing shipped. Lighter specs with clear acceptance criteria worked better.</li>
+        <li><b>Frontier models can build their own scaffolding.</b> On the migration, the agent designed its own harness and loop. Hand-built orchestration may matter less over time; clear goals and good checks matter more.</li>
+        <li><b>Keep one source of rules.</b> Agent rules, context, and skills live in one shared place in the repo, so every tool and teammate works from the same standards.</li>
+        <li><b>Compliance comes first.</b> We work under SOC 2, WCAG/AODA, and our clients' regulatory needs. AI use has to fit those controls: gated approvals, audit trails, and no shortcuts on data handling.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Tooling</h2>
+      <ul class="chips">
+        <li>Claude Code</li><li>Claude Desktop</li><li>Cursor</li><li>Model Context Protocol (MCP)</li><li>Custom SQL Server MCP</li><li>Azure DevOps</li><li>Jira</li><li>GitHub Actions</li><li>Dependabot</li><li>.NET Core MVC</li><li>Microsoft Agent Framework</li><li>Semantic Kernel</li>
+      </ul>
+    </section>
+  </div>
+
+  <footer>Phill Moore · <a href="index.html">Resume</a> · <a href="https://www.linkedin.com/in/phillip-moore-8598646/">LinkedIn</a></footer>
+</div>
+</body>
+</html>
