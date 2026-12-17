@@ -1,0 +1,66 @@
+name: Build and deploy resume
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Install Inter font for PDF rendering
+        run: |
+          mkdir -p ~/.local/share/fonts
+          curl -sSL https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip -o inter.zip
+          unzip -q -o inter.zip -d inter
+          find inter -name "*.otf" -path "*Inter-*" -exec cp {} ~/.local/share/fonts/ \;
+          fc-cache -f
+
+      - name: Check for personal data that should stay private
+        run: |
+          if grep -RInE '636[.-]?375' index.html factory.html build-docx.js; then
+            echo "Phone number found in public files"; exit 1
+          fi
+
+      - name: Build site, PDF and Word files
+        run: |
+          mkdir -p _site
+          cp index.html factory.html styles.css theme.js _site/
+          node build-docx.js _site/Phill-Moore-Resume.docx
+          google-chrome --headless=new --no-sandbox --disable-gpu --no-pdf-header-footer \
+            --virtual-time-budget=10000 \
+            --print-to-pdf=_site/Phill-Moore-Resume.pdf "file://$PWD/index.html"
+          ls -la _site
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
