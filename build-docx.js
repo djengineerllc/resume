@@ -77,8 +77,10 @@ const children = [
     children: [
       run("Hillsboro, MO · Remote", { size: 19 }), sep(),
       
-      link("phillipmoore@gmail.com", "mailto:phillipmoore@gmail.com"), sep(),
-      link("linkedin.com/in/phillip-moore-8598646", "https://www.linkedin.com/in/phillip-moore-8598646/"),
+      link("phillipmoore@gmail.com", "mailto:phillipmoore@gmail.com"),
+      new TextRun({ break: 1 }),
+      link("linkedin.com/in/phillip-moore-8598646", "https://www.linkedin.com/in/phillip-moore-8598646/"), sep(),
+      link("djengineerllc.github.io/resume", "https://djengineerllc.github.io/resume/"),
     ],
   }),
 
